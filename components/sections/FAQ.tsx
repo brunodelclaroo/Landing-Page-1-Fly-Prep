@@ -6,7 +6,7 @@ const faqs = [
     id: "live",
     question: "Is Fly Prep live now?",
     answer:
-      "We're in active build. Founder members will get access to each tool as it launches, starting August 2026. You'll be the first in.",
+      "We're in active build. Founder members will get access to each tool as it launches. You'll be the first in.",
   },
   {
     id: "founder-access",

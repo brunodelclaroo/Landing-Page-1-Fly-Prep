@@ -6,7 +6,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion } from "framer-motion";
 import { AnimatedSection } from "@/components/ui/AnimatedSection";
 import { Button } from "@/components/ui/Button";
+import { Checkbox } from "@/components/ui/Checkbox";
 import { FormField } from "@/components/ui/FormField";
+import { PRIVACY_URL } from "@/lib/links";
 import { waitlistSchema, type WaitlistInput } from "@/lib/schemas";
 import { formatBrazilianWhatsapp } from "@/lib/phone-mask";
 import { trackEvent } from "@/lib/analytics";
@@ -21,6 +23,7 @@ export function FounderAccess() {
     handleSubmit,
     setValue,
     watch,
+    trigger,
     formState: { errors, isSubmitting },
   } = useForm<WaitlistInput>({
     resolver: zodResolver(waitlistSchema),
@@ -150,15 +153,36 @@ export function FounderAccess() {
                     })
                   }
                 />
+                <Checkbox
+                  error={errors.consent?.message}
+                  {...register("consent", { onChange: () => trigger("consent") })}
+                >
+                  Li a{" "}
+                  <a
+                    href={PRIVACY_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-orange-accent hover:underline"
+                  >
+                    Política de Privacidade
+                  </a>{" "}
+                  e autorizo o Fly Prep a usar meu nome e WhatsApp para avisar do
+                  lançamento e oferecer seus serviços.
+                </Checkbox>
                 {submitError && (
                   <p className="text-[13px] text-red-400">{submitError}</p>
                 )}
-                <Button type="submit" isLoading={isSubmitting} className="mt-2 w-full">
+                <Button
+                  type="submit"
+                  isLoading={isSubmitting}
+                  disabled={!watch("consent")}
+                  className="mt-2 w-full"
+                >
                   Claim Founder Access →
                 </Button>
                 <p className="text-center text-[12px] leading-relaxed text-text-tertiary">
-                  Free to join Founder Access. Early access opens in August.
-                  We only send updates via WhatsApp — no spam.
+                  Free to join Founder Access. Founder pricing offered when the
+                  platform opens. We only send updates via WhatsApp — no spam.
                 </p>
               </motion.form>
             )}

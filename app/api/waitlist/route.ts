@@ -37,9 +37,12 @@ export async function POST(req: NextRequest) {
   try {
     const supabase = getSupabaseClient();
 
-    const { data, error, status, statusText } = await supabase
-      .from("leads")
-      .insert({ first_name: firstName, whatsapp });
+    // Server-side UTC timestamp is the LGPD proof of consent; never trust the client clock.
+    const { data, error, status, statusText } = await supabase.from("leads").insert({
+      first_name: firstName,
+      whatsapp,
+      consent_accepted_at: new Date().toISOString(),
+    });
 
     console.log("[waitlist] Supabase response:", {
       data,

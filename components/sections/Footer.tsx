@@ -1,4 +1,5 @@
 import { Logo } from "@/components/ui/Logo";
+import { CONTACT_EMAIL, PRIVACY_URL } from "@/lib/links";
 
 export function Footer() {
   return (
@@ -22,10 +23,15 @@ export function Footer() {
           >
             Instagram
           </a>
-          <a href="mailto:hello@flyprep.com" className="hover:text-orange-accent">
+          <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-orange-accent">
             Contact
           </a>
-          <a href="/privacy" className="hover:text-orange-accent">
+          <a
+            href={PRIVACY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-orange-accent"
+          >
             Privacy
           </a>
         </div>
